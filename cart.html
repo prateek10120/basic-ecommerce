@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Review and update the items in your shopping cart.">
+  <title>Your Cart | My Online Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <p>Your shopping bag</p>
+  <h1>Your Cart</h1>
+  <p>Review quantities before you continue.</p>
+</header>
+<nav aria-label="Main navigation">
+  <a href="index.html">Home</a>
+  <a href="products.html">Products</a>
+  <a href="cart.html" aria-current="page">Cart (<span data-cart-count>0</span>)</a>
+</nav>
+<main class="cart-page">
+  <h2 class="section-heading">Cart summary</h2>
+  <p id="cart-empty" class="empty-cart">Your cart is empty. <a href="products.html">Browse products</a>.</p>
+  <section id="cart-items" class="cart-items" aria-live="polite"></section>
+  <section class="cart-summary">
+    <strong>Total</strong><strong id="cart-total">₹0</strong>
+    <button id="clear-cart" type="button">Clear cart</button>
+  </section>
+  <p class="demo-notice">Demo only: checkout and payment processing are not available.</p>
+</main>
+<footer><p>© 2026 My Online Store</p><p>Demo storefront for learning web development.</p></footer>
+</body>
+</html>
