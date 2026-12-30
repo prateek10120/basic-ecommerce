@@ -118,14 +118,28 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 const productSearch = document.querySelector("#product-search");
-productSearch?.addEventListener("input", () => {
-  const query = productSearch.value.trim().toLowerCase();
-  document.querySelectorAll(".products .product").forEach(card => {
-    const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
-    card.hidden = !name.includes(query);
+const productSort = document.querySelector("#product-sort");
+
+function updateCatalogue() {
+  const query = productSearch?.value.trim().toLowerCase() || "";
+  const cards = [...document.querySelectorAll(".products .product")];
+  cards.forEach(card => {
+    const name = card.querySelector("h3")?.textContent.trim() || "";
+    card.hidden = !name.toLowerCase().includes(query);
   });
-  const visible = [...document.querySelectorAll(".products .product")]
-    .some(card => !card.hidden);
+  const visible = cards.filter(card => !card.hidden);
+  if (productSort?.value !== "default") {
+    const [field, direction] = productSort.value.split("-");
+    visible.sort((left, right) => {
+      const comparison = field === "price"
+        ? Number(left.querySelector("[data-price], button[data-price]")?.dataset.price) -
+          Number(right.querySelector("[data-price], button[data-price]")?.dataset.price)
+        : left.querySelector("h3").textContent.localeCompare(right.querySelector("h3").textContent);
+      return direction === "desc" ? -comparison : comparison;
+    });
+    const container = document.querySelector(".products");
+    visible.forEach(card => container.append(card));
+  }
   let empty = document.querySelector("#no-products");
   if (!empty) {
     empty = document.createElement("p");
@@ -134,5 +148,8 @@ productSearch?.addEventListener("input", () => {
     empty.textContent = "No products match your search.";
     document.querySelector(".products")?.after(empty);
   }
-  empty.hidden = visible;
-});
+  empty.hidden = visible.length > 0;
+}
+
+productSearch?.addEventListener("input", updateCatalogue);
+productSort?.addEventListener("change", updateCatalogue);
