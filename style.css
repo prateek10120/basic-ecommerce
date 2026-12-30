@@ -43,3 +43,20 @@ footer p { margin:4px; }
 .catalogue-tools input:focus { outline:3px solid #bfdbfe; border-color:#2457d6; }
 .product[hidden], #no-products[hidden] { display:none; }
 @media (max-width:600px) { .catalogue-tools { align-items:stretch; flex-direction:column; } .catalogue-tools input { max-width:none; width:100%; } }
+
+.catalogue-tools select {
+  min-width: 170px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 11px 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.catalogue-tools select:focus {
+  outline: 3px solid #bfdbfe;
+  border-color: #2457d6;
+}
+@media (max-width: 600px) {
+  .catalogue-tools select { width: 100%; }
+}
