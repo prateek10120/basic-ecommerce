@@ -38,8 +38,16 @@ function addToCart(name, price) {
   const existing = cart.find(item => item.name === name);
   if (existing) existing.quantity += 1;
   else cart.push({ name, price, quantity: 1 });
-  writeCart(cart);
+  try {
+    writeCart(cart);
+  } catch {
+    const status = document.querySelector("#cart-status");
+    if (status) status.textContent = "Unable to save your cart. Check browser storage space.";
+    return;
+  }
   updateCartCount();
+  const status = document.querySelector("#cart-status");
+  if (status) status.textContent = `${name} added to your cart.`;
 }
 
 function renderCart() {
@@ -93,7 +101,13 @@ function changeQuantity(name, delta) {
   const item = cart.find(entry => entry.name === name);
   if (!item) return;
   item.quantity += delta;
-  writeCart(cart.filter(entry => entry.quantity > 0));
+  try {
+    writeCart(cart.filter(entry => entry.quantity > 0));
+  } catch {
+    const status = document.querySelector("#cart-status");
+    if (status) status.textContent = "Unable to update the cart. Check browser storage space.";
+    return;
+  }
   renderCart();
 }
 
