@@ -7,6 +7,7 @@ A responsive e-commerce storefront built with semantic HTML, CSS and vanilla Jav
 - Shared cart state across pages using browser localStorage
 - Quantity controls, item removal and cart total calculation
 - Live cart count in the navigation
+- Catalogue search with price and alphabetical sorting
 - Accessible labels, live status updates and keyboard-friendly buttons
 - No build tools or third-party runtime dependencies
 
