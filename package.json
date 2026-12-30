@@ -1,0 +1,9 @@
+{
+  "name": "basic-ecommerce-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A responsive vanilla JavaScript storefront demo",
+  "scripts": {
+    "check": "node --check app.js"
+  }
+}
