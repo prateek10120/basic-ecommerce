@@ -115,3 +115,24 @@ document.addEventListener("DOMContentLoaded", () => {
   updateCartCount();
   renderCart();
 });
+
+
+const productSearch = document.querySelector("#product-search");
+productSearch?.addEventListener("input", () => {
+  const query = productSearch.value.trim().toLowerCase();
+  document.querySelectorAll(".products .product").forEach(card => {
+    const name = card.querySelector("h3")?.textContent.toLowerCase() || "";
+    card.hidden = !name.includes(query);
+  });
+  const visible = [...document.querySelectorAll(".products .product")]
+    .some(card => !card.hidden);
+  let empty = document.querySelector("#no-products");
+  if (!empty) {
+    empty = document.createElement("p");
+    empty.id = "no-products";
+    empty.className = "empty-cart";
+    empty.textContent = "No products match your search.";
+    document.querySelector(".products")?.after(empty);
+  }
+  empty.hidden = visible;
+});
