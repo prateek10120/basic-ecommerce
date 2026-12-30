@@ -10,7 +10,7 @@ A responsive e-commerce storefront built with semantic HTML, CSS and vanilla Jav
 - Accessible labels, live status updates and keyboard-friendly buttons
 - No build tools or third-party runtime dependencies
 
-## Run locally
+## Run locally\n\nOpen `index.html` in a modern browser. The cart is stored locally in that browser.\n\n## Code checks\n\nInstall Node.js 20 or later and run `npm run check` to verify JavaScript syntax. GitHub Actions runs this check on pushes and pull requests.\n\n
 Clone or download the repository and open `index.html` in a modern browser. Add products, open the cart, adjust quantities, refresh the page and verify that the cart remains saved.
 
 ## Project structure
