@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse useful everyday products at My Online Store.">
   <title>My Online Store | Home</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 <header>
@@ -14,9 +15,9 @@
   <p>Discover everyday essentials at great prices.</p>
 </header>
 <nav aria-label="Main navigation">
-  <a href="index.html">Home</a>
+  <a href="index.html" aria-current="page">Home</a>
   <a href="products.html">Products</a>
-  <span class="cart-status" aria-live="polite">Cart: <span id="cart-count">0</span></span>
+  <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
 </nav>
 <main>
   <section class="hero">
@@ -28,30 +29,18 @@
   <section class="products" aria-label="Featured products">
     <article class="product">
       <h3>Wireless Headphones</h3><p>Comfortable audio for work and travel.</p><p class="price">₹1,499</p>
-      <button type="button" data-product="Wireless Headphones">Add to cart</button>
+      <button type="button" data-product="Wireless Headphones" data-price="1499">Add to cart</button>
     </article>
     <article class="product">
       <h3>Smart Watch</h3><p>Keep track of your day in style.</p><p class="price">₹2,199</p>
-      <button type="button" data-product="Smart Watch">Add to cart</button>
+      <button type="button" data-product="Smart Watch" data-price="2199">Add to cart</button>
     </article>
     <article class="product">
       <h3>Bluetooth Speaker</h3><p>Portable sound for every occasion.</p><p class="price">₹999</p>
-      <button type="button" data-product="Bluetooth Speaker">Add to cart</button>
+      <button type="button" data-product="Bluetooth Speaker" data-price="999">Add to cart</button>
     </article>
   </section>
 </main>
 <footer><p>© 2026 My Online Store</p><p>Demo storefront for learning web development.</p></footer>
-<script>
-  const cart = [];
-  const count = document.querySelector("#cart-count");
-  document.querySelectorAll("[data-product]").forEach((button) => {
-    button.addEventListener("click", () => {
-      cart.push(button.dataset.product);
-      count.textContent = String(cart.length);
-      button.textContent = "Added ✓";
-      window.setTimeout(() => { button.textContent = "Add to cart"; }, 900);
-    });
-  });
-</script>
 </body>
 </html>
