@@ -37,3 +37,9 @@ footer p { margin:4px; }
   .cart-item { grid-template-columns:1fr; gap:12px; }
   .cart-summary { justify-content:space-between; flex-wrap:wrap; }
 }
+.catalogue-tools { max-width:1064px; margin:0 auto; padding:0 18px; display:flex; align-items:center; gap:12px; }
+.catalogue-tools label { font-weight:700; }
+.catalogue-tools input { max-width:360px; flex:1; min-width:0; border:1px solid #cbd5e1; border-radius:9px; padding:11px 12px; font:inherit; }
+.catalogue-tools input:focus { outline:3px solid #bfdbfe; border-color:#2457d6; }
+.product[hidden], #no-products[hidden] { display:none; }
+@media (max-width:600px) { .catalogue-tools { align-items:stretch; flex-direction:column; } .catalogue-tools input { max-width:none; width:100%; } }
