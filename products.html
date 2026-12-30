@@ -1,11 +1,12 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Browse the My Online Store product catalogue.">
   <title>Products | My Online Store</title>
   <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
 <header>
@@ -16,31 +17,19 @@
 <nav aria-label="Main navigation">
   <a href="index.html">Home</a>
   <a href="products.html" aria-current="page">Products</a>
-  <span class="cart-status" aria-live="polite">Cart: <span id="cart-count">0</span></span>
+  <a href="cart.html">Cart (<span data-cart-count>0</span>)</a>
 </nav>
 <main>
   <h2 class="section-heading">Shop the catalogue</h2>
   <section class="products" aria-label="Product catalogue">
-    <article class="product"><h3>Mobile Phone</h3><p>Reliable performance for daily use.</p><p class="price">₹15,000</p><button data-product="Mobile Phone">Add to cart</button></article>
-    <article class="product"><h3>Laptop</h3><p>A practical device for study and work.</p><p class="price">₹45,000</p><button data-product="Laptop">Add to cart</button></article>
-    <article class="product"><h3>Headphones</h3><p>Enjoy music with comfortable listening.</p><p class="price">₹2,000</p><button data-product="Headphones">Add to cart</button></article>
-    <article class="product"><h3>Watch</h3><p>A simple accessory for every day.</p><p class="price">₹1,000</p><button data-product="Watch">Add to cart</button></article>
-    <article class="product"><h3>Bluetooth Speaker</h3><p>Compact sound for your room or desk.</p><p class="price">₹999</p><button data-product="Bluetooth Speaker">Add to cart</button></article>
-    <article class="product"><h3>Wireless Mouse</h3><p>Comfortable control for your workspace.</p><p class="price">₹599</p><button data-product="Wireless Mouse">Add to cart</button></article>
+    <article class="product"><h3>Mobile Phone</h3><p>Reliable performance for daily use.</p><p class="price">₹15,000</p><button type="button" data-product="Mobile Phone" data-price="15000">Add to cart</button></article>
+    <article class="product"><h3>Laptop</h3><p>A practical device for study and work.</p><p class="price">₹45,000</p><button type="button" data-product="Laptop" data-price="45000">Add to cart</button></article>
+    <article class="product"><h3>Headphones</h3><p>Enjoy music with comfortable listening.</p><p class="price">₹2,000</p><button type="button" data-product="Headphones" data-price="2000">Add to cart</button></article>
+    <article class="product"><h3>Watch</h3><p>A simple accessory for every day.</p><p class="price">₹1,000</p><button type="button" data-product="Watch" data-price="1000">Add to cart</button></article>
+    <article class="product"><h3>Bluetooth Speaker</h3><p>Compact sound for your room or desk.</p><p class="price">₹999</p><button type="button" data-product="Bluetooth Speaker" data-price="999">Add to cart</button></article>
+    <article class="product"><h3>Wireless Mouse</h3><p>Comfortable control for your workspace.</p><p class="price">₹599</p><button type="button" data-product="Wireless Mouse" data-price="599">Add to cart</button></article>
   </section>
 </main>
 <footer><p>© 2026 My Online Store</p><p>Demo storefront for learning web development.</p></footer>
-<script>
-  let cartCount = 0;
-  const count = document.querySelector("#cart-count");
-  document.querySelectorAll("[data-product]").forEach((button) => {
-    button.addEventListener("click", () => {
-      cartCount += 1;
-      count.textContent = String(cartCount);
-      button.textContent = "Added ✓";
-      window.setTimeout(() => { button.textContent = "Add to cart"; }, 900);
-    });
-  });
-</script>
 </body>
 </html>
