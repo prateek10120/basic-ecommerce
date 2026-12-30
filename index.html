@@ -1,54 +1,57 @@
-<!-- E-commerce Website Home Page -->
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My E-Commerce Store</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse useful everyday products at My Online Store.">
+  <title>My Online Store | Home</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header>
-  <p>Welcome to our basic e-commerce website</p>
+  <p>Simple shopping, smarter choices</p>
   <h1>My Online Store</h1>
-  <p>Simple HTML & CSS Website</p>
+  <p>Discover everyday essentials at great prices.</p>
 </header>
-
-<nav>
+<nav aria-label="Main navigation">
   <a href="index.html">Home</a>
   <a href="products.html">Products</a>
+  <span class="cart-status" aria-live="polite">Cart: <span id="cart-count">0</span></span>
 </nav>
-
-<section class="products">
-  <div class="product">
-    <h3>Product 1</h3>
-    <p>Price: ₹450</p>
-    <button>Add to Cart</button>
-  </div>
-
-  <div class="product">
-    <h3>Product 2</h3>
-    <p>Price: ₹800</p>
-    <button>Add to Cart</button>
-  </div>
-
-  <div class="product">
-    <h3>Product 3</h3>
-    <p>Price: ₹1200</p>
-    <button>Add to Cart</button>
-  </div>
-
-  <div class="product">
-    <h3>Product 4</h3>
-    <p>Price: ₹1700</p>
-    <button>Add to Cart</button>
-  </div>
-</section>
-
-<footer>
-  <p>© 2026 My Online Store</p>
-</footer>
-
+<main>
+  <section class="hero">
+    <h2>Find something you'll love.</h2>
+    <p>Explore our featured collection of useful gadgets and accessories.</p>
+    <a class="button" href="products.html">Explore all products</a>
+  </section>
+  <h2 class="section-heading">Featured products</h2>
+  <section class="products" aria-label="Featured products">
+    <article class="product">
+      <h3>Wireless Headphones</h3><p>Comfortable audio for work and travel.</p><p class="price">₹1,499</p>
+      <button type="button" data-product="Wireless Headphones">Add to cart</button>
+    </article>
+    <article class="product">
+      <h3>Smart Watch</h3><p>Keep track of your day in style.</p><p class="price">₹2,199</p>
+      <button type="button" data-product="Smart Watch">Add to cart</button>
+    </article>
+    <article class="product">
+      <h3>Bluetooth Speaker</h3><p>Portable sound for every occasion.</p><p class="price">₹999</p>
+      <button type="button" data-product="Bluetooth Speaker">Add to cart</button>
+    </article>
+  </section>
+</main>
+<footer><p>© 2026 My Online Store</p><p>Demo storefront for learning web development.</p></footer>
+<script>
+  const cart = [];
+  const count = document.querySelector("#cart-count");
+  document.querySelectorAll("[data-product]").forEach((button) => {
+    button.addEventListener("click", () => {
+      cart.push(button.dataset.product);
+      count.textContent = String(cart.length);
+      button.textContent = "Added ✓";
+      window.setTimeout(() => { button.textContent = "Add to cart"; }, 900);
+    });
+  });
+</script>
 </body>
 </html>
